@@ -4,9 +4,10 @@
 # Backend
 * /courses
 * /professors
-* [/schedule](#)
+* /schedule
   * /getTerms
   * /api/currentWeek
+    * Uses [week helper](https://github.com/icssc/peterportal-client/wiki/Backend-Helpers#week)
   * ...
 * /reviews
 * /users
