@@ -1,9 +1,7 @@
-# Routes
-
-## Frontend
+# Frontend
 * TODO
 
-## Backend
+# Backend
 * /courses
 * /professors
 * [/schedule](#)
