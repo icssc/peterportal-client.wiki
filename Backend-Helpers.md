@@ -9,3 +9,5 @@ We want dates to be creating in reference to PST/PDT.
 The week is calculating by getting calculating the difference in number of weeks (rounded down to an integer) between the start of the quarter and the current date and time.
 
 Quarter mappings, which contain the instruction start and end dates for each quarter in the current year, are scraped from the registrar (i.e. [2022-2023](https://www.reg.uci.edu/calendars/quarterly/2022-2023/quarterly22-23.html)), parsed into a date using Day.js, and then cached in Mongo.
+
+The current quarter is determined using the currentQuarter helper.
