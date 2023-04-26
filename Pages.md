@@ -1,0 +1,3 @@
+# Search
+Index param of the url (/search/:index) defines whether the page is searching for courses or professors (i.e. /search/courses).
+The page is divided into two panes. Left side has the search bar (SearchModule) and search results (SearchHitContainer). Right side is a popup of information for a selected result (either CoursePopup or ProfessorPopup). Only the left pane is shown on mobile due to screen width.
