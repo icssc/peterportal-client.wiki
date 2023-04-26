@@ -6,3 +6,5 @@ Sub-component of GradeDist. Renders a bar chart of the grade data.
 Sub-component of GradeDist. Renders a pie chart of the grade data.
 # SearchHitContainer
 Scrollable container rendering all of the search results for a course or professor query. Each result is a HitItem component, either CourseHitItem or ProfessorHitItem.
+# SearchPopup
+Scrollable container with information on the selected course or professor.
