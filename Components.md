@@ -1,3 +1,5 @@
+# AppHeader
+The top bar on PeterPortal. Week number is requested from /api/schedule/api/currentWeek.
 # GradeDist
 Fetches grade distribution for a course or professor (depending on the props passed) using their respective backend endpoints. Returns either a bar chart (Chart component) or pie chart (Pie component) of the grade distribution (also depending on which one the passed props specify). Returns null while data is still being fetched. Returns an error message when data was unable to be fetched (i.e. error 400 returned from PPAPI or just no data stored for that course/professor & an empty array is received).
 ## Chart
