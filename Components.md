@@ -4,3 +4,5 @@ Fetches grade distribution for a course or professor (depending on the props pas
 Sub-component of GradeDist. Renders a bar chart of the grade data.
 ## Pie
 Sub-component of GradeDist. Renders a pie chart of the grade data.
+# SearchHitContainer
+Scrollable container rendering all of the search results for a course or professor query. Each result is a HitItem component, either CourseHitItem or ProfessorHitItem.
