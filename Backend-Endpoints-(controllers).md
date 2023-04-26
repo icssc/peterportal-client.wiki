@@ -1,7 +1,3 @@
-# Frontend
-* TODO
-
-# Backend
 * /courses
 * /professors
 * /schedule
