@@ -1,1 +1,86 @@
-WIP
+# Introduction
+In order to easily style for light/dark theme, several color variables have been defined in style/theme.scss (link to come). 
+
+The dark UI is loosely following the [Material Design principles](https://m2.material.io/design/color/dark-theme.html#properties).
+
+At the time of writing, the variables defined include colors for:
+* background
+* overlay level 1
+* overlay level 2
+* overlay level 3
+* overlay level 4
+* text
+* dark text
+* light text
+* hover background (semantic-ui)
+
+These variables have definitions for light theme, with each level alternating between white and the gray-blue color, and dark theme, with each level being about 5% brighter than the previous.
+
+# Overlays
+## Overlays in Dark Mode
+In general, each additional "card" that is overlayed should be a bit brighter than the the color of whatever it is sitting on for dark theme. Here is an example with the search page.
+![image](https://github.com/icssc/peterportal-client/assets/8922227/7cdcb812-cd97-4eb8-9eef-a8e367d17474)
+
+* background: the background
+* overlay1: search hit items, search bar and search popup card
+* overlay2: prerequisite, restrictions, and grade dist cards
+* overlay3: grade dist dropdowns
+* overlay4: hovered grade dist dropdown items
+
+Additionally, I have made the border color of the search bar overlay2 since it seemed appealing to have it a level brighter than search bar (which is overlay1). For stuff like border colors, there is less of a clear-cut guide and mostly just do what seems most appealing for that particular element. For example, I opted to make the border color for the beta popup a level darker instead.
+
+![image](https://github.com/icssc/peterportal-client/assets/8922227/34a7fd69-2801-4ab2-bc5a-9df3ed8ef8b8)
+
+# Overrides, Exceptions, and Dark Theme Only Styling
+
+There may be scenarios in which the overlay color of the dark theme does not match the appropriate overlay color of the light theme. This is especially true when dealing with modals and with components/classes from Bootstrap or Semantic-UI. In this scenario, you will need to deal with that manually using the `[data-theme='dark']` selector.
+
+The body tag of the website has an attribute `data-theme`. This will be set to the current theme i.e.
+```html
+<body data-theme="dark">
+```
+
+You can make use of this in css by writing selectors that only apply for dark theme.
+
+For example, this sets the styling for dark theme on the search bar.
+
+`component/SearchModule/SearchModule.scss`
+```scss
+[data-theme='dark'] {
+    .search-bar,
+    .search-bar:focus,
+    .search-module .input-group-text {
+        color: var(--text);
+        background-color: var(--overlay1);
+        border-color: var(--overlay2);
+    }
+    .search-bar:focus {
+        border-color: #80bdff;
+    }
+}
+```
+The [data-theme='dark'] selector will select any element with the attribute, which in our case is the body (if dark mode is enabled). Its use is necessary as to not overwrite the text and border color on light theme that bootstrap provides for inputs by default, since it does not match the color variables we have defined.
+
+## Other overrides & ensuring overlay level is correct
+Some default Bootstrap and Semantic-UI overrides for dark mode have been defined already in theme.scss. However, you will need to care to make sure that the overlay level is corrected for wherever the element is used.
+
+For example, the transfer courses modal on the roadmap page is overlay2 and so are its containing inputs. Overlay2 is the default override in theme.scss for Bootstrap's `.form-control` class, which styles inputs, dropdowns, and other form elements.
+
+![image](https://github.com/icssc/peterportal-client/assets/8922227/342ac102-50f2-483c-985d-bef3ad1ea112)
+
+The add review modal, however, has separate cards/sections that are overlay3. This required the containg form controls to also be overlay3 in order to stay consistent with our styling (in light theme the modal is gray-blue, and both the form-controls & their containing sections are white).
+
+![image](https://github.com/icssc/peterportal-client/assets/8922227/8233e932-9414-4c8c-af3a-eed9b4ac9c62)
+
+Implementation:
+
+`component/ReviewForm/ReviewForm.scss`
+```css
+[data-theme='dark'] {
+  .review-form {
+    .form-control, .form-control:focus {
+      background-color: var(--overlay3);
+    }
+  }
+}
+```
