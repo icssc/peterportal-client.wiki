@@ -17,8 +17,8 @@ At the time of writing, the variables defined include colors for:
 These variables have definitions for light theme, with each level alternating between white and the gray-blue color, and dark theme, with each level being about 5% brighter than the previous.
 
 # Overlays
-## Overlays in Dark Mode
-In general, each additional "card" that is overlayed should be a bit brighter than the the color of whatever it is sitting on for dark theme. Here is an example with the search page.
+## Overlays/Elevation in Dark Mode
+In general for dark mode, each additional "card" that is overlayed should be a bit brighter than the the color of whatever it is sitting on to show that it is higher. Here is an example with the search page.
 ![image](https://github.com/icssc/peterportal-client/assets/8922227/7cdcb812-cd97-4eb8-9eef-a8e367d17474)
 
 * background: the background
@@ -30,6 +30,14 @@ In general, each additional "card" that is overlayed should be a bit brighter th
 Additionally, I have made the border color of the search bar overlay2 since it seemed appealing to have it a level brighter than search bar (which is overlay1). For stuff like border colors, there is less of a clear-cut guide and mostly just do what seems most appealing for that particular element. For example, I opted to make the border color for the beta popup a level darker instead.
 
 ![image](https://github.com/icssc/peterportal-client/assets/8922227/34a7fd69-2801-4ab2-bc5a-9df3ed8ef8b8)
+
+## Overlays in Light Mode
+
+If we look at the same page in light mode, we can see how those overlays are applied in light mode. Background is the gray-blue color, overlay1 is white, and then they alternate, so in general the same color variables are used to style for both light/dark theme simultaneously.
+
+![image](https://github.com/icssc/peterportal-client/assets/8922227/ef10c88f-777d-474d-967c-ef34f80e29b6)
+
+You may notice that the item being hovered in the dropdown differs from these guidelines. It is a light gray, the default provided by Semantic-UI, rather than the gray-blue that would be expected with overlay4. Details regarding this exception are covered in the next section.
 
 # Overrides, Exceptions, and Dark Theme Only Styling
 
