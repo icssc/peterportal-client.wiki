@@ -18,7 +18,7 @@ These variables have definitions for light theme, with each level alternating be
 
 # Overlays
 ## Overlays/Elevation in Dark Mode
-In general for dark mode, each additional "card" that is overlayed should be a bit brighter than the the color of whatever it is sitting on to show that it is higher. Here is an example with the search page.
+In general for dark mode, each additional "card" that is overlayed should be a bit brighter than the the background color of whatever it is sitting on to show that it is higher. Also, hover effects make the background a level brighter Here is an example with the search page.
 ![image](https://github.com/icssc/peterportal-client/assets/8922227/7cdcb812-cd97-4eb8-9eef-a8e367d17474)
 
 * background: the background
