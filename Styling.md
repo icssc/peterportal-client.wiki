@@ -107,7 +107,13 @@ The ThemeContext provider is defined in App.tsx. The opening tag looks like
 Basically, theme context has a value that it provides which can be accessed by child components. To use the value, you can use one of two methods.
 ## useContext
 
-useContext is a hook which will work with any function component. You include the line `const { darkMode } = useContext(ThemeContext);` in the component and now you have access to the darkMode boolean to use for conditionally defining properties. For example, the login button. This is the easiest way of using the theme context.
+useContext is a hook which will work with any function component. You include the following line in the component and now you have access to the darkMode boolean to use for conditionally defining properties.
+
+```jsx
+const { darkMode } = useContext(ThemeContext);
+```
+
+For example, the login button. This is the easiest way of using the theme context.
 
 ```jsx
 <Button variant={darkMode ? 'dark' : 'light'}>
@@ -115,7 +121,7 @@ useContext is a hook which will work with any function component. You include th
 
 ## ThemeContext.Consumer
 
-An alternative method is the ThemeContext.Consumer tag. This is a tag you include within a component. The body of the tag will be a function with the value as the parameter and the return being the component(s) to render which depend on that value. An example is the Grade Distribution Chart. By default, the legends and tick text is a dark gray which is difficult to see in dark mode. In order to change the color, we must use the [theme prop for the chart](https://nivo.rocks/guides/theming/). This again requires us to use ThemeContext. Normally, we would use useContext since it's easier. However, it is hook so it can only be used with function components. The Chart component happens to be a class component for whatever reason. It's implementation is as follows:
+An alternative method is the ThemeContext.Consumer tag. This is a tag you include within a component. The body of the tag will be a function with the value as the parameter and the return being the component(s) to render which depend on that value. An example is the Grade Distribution Chart. By default, the legends and tick text is a dark gray which is difficult to see in dark mode. In order to change the color, we must use the [theme property for the chart](https://nivo.rocks/guides/theming/). This again requires us to use ThemeContext. Normally, we would use useContext since it's easier. However, it is hook so it can only be used with function components. The Chart component happens to be a class component for whatever reason. It's implementation is as follows:
 
 ```jsx
 <ThemeContext.Consumer>
