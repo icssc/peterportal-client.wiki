@@ -95,10 +95,85 @@ Implementation:
 
 # ThemeContext & Components not styled with CSS
 
-There are some components which have colors that are not styled using CSS. An example of this is the log in/log out button. It is a Bootstrap component which has its color defined by the variant prop. By default we have this set to "light" but we want the dark variant for dark mode. To accomplish this, we make use of the ThemeContext.
+There are some components which have colors that are not styled using CSS. An example of this is the log in/log out button. It is a Bootstrap component which has its color defined by the variant property. By default we have this set to "light" but we want the dark variant for dark mode. To accomplish this, we make use of the ThemeContext.
 
-wip
+![image](https://github.com/icssc/peterportal-client/assets/8922227/67464b26-224d-423c-af9e-90ca8f6a5ec3)
+![image](https://github.com/icssc/peterportal-client/assets/8922227/842894a9-b365-4698-a92f-8913af5a2265)
 
-Another example is the Grade Distribution Chart. By default, the legends and tick text is a dark gray which is difficult to see in dark mode. In order to change the color, we must use the [theme prop for the chart](https://nivo.rocks/guides/theming/). This again requires us to use ThemeContext.
+The ThemeContext provider is defined in App.tsx. The opening tag looks like
+```jsx
+<ThemeContext.Provider value={{ darkMode: darkMode, toggleTheme: toggleTheme }} >
+```
+Basically, theme context has a value that it provides which can be accessed by child components. To use the value, you can use one of two methods.
+## useContext
 
-wip
+useContext is a hook which will work with any function component. You include the line `const { darkMode } = useContext(ThemeContext);` in the component and now you have access to the darkMode boolean to use for conditionally defining properties. For example, the login button. This is the easiest way of using the theme context.
+
+```jsx
+<Button variant={darkMode ? 'dark' : 'light'}>
+```
+
+## ThemeContext.Consumer
+
+An alternative method is the ThemeContext.Consumer tag. This is a tag you include within a component. The body of the tag will be a function with the value as the parameter and the return being the component(s) to render which depend on that value. An example is the Grade Distribution Chart. By default, the legends and tick text is a dark gray which is difficult to see in dark mode. In order to change the color, we must use the [theme prop for the chart](https://nivo.rocks/guides/theming/). This again requires us to use ThemeContext. Normally, we would use useContext since it's easier. However, it is hook so it can only be used with function components. The Chart component happens to be a class component for whatever reason. It's implementation is as follows:
+
+```jsx
+<ThemeContext.Consumer>
+  {({ darkMode }) => 
+    <ResponsiveBar
+      data={this.getClassData()}
+      keys={['A', 'B', 'C', 'D', 'F', 'P', 'NP']}
+      indexBy='label'
+      margin={{
+        top: 50,
+        right: 30,
+        bottom: 50,
+        left: 30
+      }}
+      layout='vertical'
+      axisBottom={{
+        tickSize: 10,
+        tickPadding: 5,
+        tickRotation: 0,
+        legend: 'Grade',
+        legendPosition: 'middle',
+        legendOffset: 36
+      }}
+      enableLabel={false}
+      colors={getColor}
+      theme={this.getTheme(darkMode)}
+      tooltip={this.styleTooltip}
+    />
+  }
+</ThemeContext.Consumer>
+```
+
+getTheme returns a theme with the appropriate colors based on whether or not dark mode is enabled.
+
+```jsx
+  getTheme = (darkMode: boolean) => {
+    return {
+      tooltip: {
+        container: {
+          background: 'rgba(0,0,0,.87)',
+          color: '#ffffff',
+          fontSize: '1.2rem',
+          outline: 'none',
+          margin: 0,
+        }
+      },
+      axis: {
+        ticks: {
+          text: {
+            fill: darkMode ? '#eee' : '#333'
+          }
+        },
+        legend: {
+          text: {
+            fill: darkMode ? '#eee' : '#333'
+          }
+        }
+      }
+    }
+  }
+```
