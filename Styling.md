@@ -92,3 +92,13 @@ Implementation:
   }
 }
 ```
+
+# ThemeContext & Components not styled with CSS
+
+There are some components which have colors that are not styled using CSS. An example of this is the log in/log out button. It is a Bootstrap component which has its color defined by the variant prop. By default we have this set to "light" but we want the dark variant for dark mode. To accomplish this, we make use of the ThemeContext.
+
+wip
+
+Another example is the Grade Distribution Chart. By default, the legends and tick text is a dark gray which is difficult to see in dark mode. In order to change the color, we must use the [theme prop for the chart](https://nivo.rocks/guides/theming/). This again requires us to use ThemeContext.
+
+wip
