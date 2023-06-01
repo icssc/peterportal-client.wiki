@@ -20,6 +20,8 @@ If the order of the components were to change such as if you were to sort review
 {sortedReviews.map(review => <SubReview review={review} key={review._id} course={props.course} professor={props.professor} colors={getU(review._id) as VoteColor} colorUpdater={updateVoteColors}/>)}
 ```
 
+Additional information can be found in [React's documentation](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key).
+
 # Hooks
 wip
 
