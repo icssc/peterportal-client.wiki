@@ -104,7 +104,20 @@ The ThemeContext provider is defined in App.tsx. The opening tag looks like
 ```jsx
 <ThemeContext.Provider value={{ darkMode: darkMode, toggleTheme: toggleTheme }} >
 ```
-Basically, theme context has a value that it provides which can be accessed by child components. To use the value, you can use one of two methods.
+Basically, theme context has a value that it provides which can be accessed by child components. It's implementation is provided in `style/theme-context.ts`
+
+```jsx
+import React from "react";
+
+const ThemeContext = React.createContext<{ darkMode: boolean, toggleTheme: () => void }>({
+    darkMode: false,
+    toggleTheme: () => {}
+});
+
+export default ThemeContext;
+```
+
+To use the value, you can use one of two methods.
 ## useContext
 
 useContext is a hook which will work with any function component. You include the following line in the component and now you have access to the darkMode boolean to use for conditionally defining properties.
