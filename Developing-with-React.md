@@ -23,7 +23,21 @@ If the order of the components were to change such as if you were to sort review
 Additional information can be found in [React's documentation](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key).
 
 # Hooks
-wip
+React defines hooks as "Hooks let you use different React features from your components." (https://react.dev/reference/react).
+
+Our two most commonly used hooks are useState and useEffect;
+
+## useState
+useState basically creates a variable that defines a state of the component. You use this when the variable will have some effect on how the component renders. Every time the state is changed, a component will re-render.
+
+## useEffect
+useEffect will call a function you give it when any of the variables listed in its dependency array are changed.
+
+If leave the dependency array empty, useEffect will only call the function when the component is first mounted, i.e. when you first open the page. useEffect will always run once on mount if it has or doesn't have dependencies.
+
+If you do not provide a dependency array, useEffect will call the function every time the component is re-rendered. Majority of the time, we don't want to do this. It's extra unnecessary computation since a re-render cand be triggered by something completely unrelated such as a parent component changing a state that has no relation to the current component.
+
+[Examples on React docs.](https://react.dev/reference/react/useEffect#reference)
 
 # What is redux?
 
