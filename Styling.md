@@ -100,11 +100,11 @@ There are some components which have colors that are not styled using CSS. An ex
 ![image](https://github.com/icssc/peterportal-client/assets/8922227/67464b26-224d-423c-af9e-90ca8f6a5ec3)
 ![image](https://github.com/icssc/peterportal-client/assets/8922227/842894a9-b365-4698-a92f-8913af5a2265)
 
-The ThemeContext provider is defined in App.tsx. The opening tag looks like
+The ThemeContext provider is implemented in App.tsx. The opening tag looks like
 ```jsx
 <ThemeContext.Provider value={{ darkMode: darkMode, toggleTheme: toggleTheme }} >
 ```
-Basically, theme context has a value that it provides which can be accessed by child components. It's implementation is provided in `style/theme-context.ts`
+Basically, theme context provides a value which can be accessed (consumed) by child components. It's created in `style/theme-context.ts`
 
 ```jsx
 import React from "react";
