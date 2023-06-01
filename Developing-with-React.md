@@ -30,6 +30,8 @@ Our two most commonly used hooks are useState and useEffect;
 ## useState
 useState basically creates a variable that defines a state of the component. You use this when the variable will have some effect on how the component renders. Every time the state is changed, a component will re-render.
 
+[Examples on React docs.](https://react.dev/reference/react/useState#reference)
+
 ## useEffect
 useEffect will call a function you give it when any of the variables listed in its dependency array are changed.
 
