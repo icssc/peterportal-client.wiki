@@ -101,7 +101,7 @@ There are some components which have colors that are not styled using CSS. An ex
 ![image](https://github.com/icssc/peterportal-client/assets/8922227/842894a9-b365-4698-a92f-8913af5a2265)
 
 The ThemeContext provider is defined in App.tsx. The opening tag looks like
-```jsx
+```tsx
 <ThemeContext.Provider value={{ darkMode: darkMode, toggleTheme: toggleTheme }} >
 ```
 Basically, theme context has a value that it provides which can be accessed by child components. To use the value, you can use one of two methods.
@@ -109,13 +109,13 @@ Basically, theme context has a value that it provides which can be accessed by c
 
 useContext is a hook which will work with any function component. You include the following line in the component and now you have access to the darkMode boolean to use for conditionally defining properties.
 
-```jsx
+```tsx
 const { darkMode } = useContext(ThemeContext);
 ```
 
 For example, the login button. This is the easiest way of using the theme context.
 
-```jsx
+```tsx
 <Button variant={darkMode ? 'dark' : 'light'}>
 ```
 
@@ -123,7 +123,7 @@ For example, the login button. This is the easiest way of using the theme contex
 
 An alternative method is the ThemeContext.Consumer tag. This is a tag you include within a component. The body of the tag will be a function with the value as the parameter and the return being the component(s) to render which depend on that value. An example is the Grade Distribution Chart. By default, the legends and tick text is a dark gray which is difficult to see in dark mode. In order to change the color, we must use the [theme property for the chart](https://nivo.rocks/guides/theming/). This again requires us to use ThemeContext. Normally, we would use useContext since it's easier. However, it is hook so it can only be used with function components. The Chart component happens to be a class component for whatever reason. It's implementation is as follows:
 
-```jsx
+```tsx
 <ThemeContext.Consumer>
   {({ darkMode }) => 
     <ResponsiveBar
@@ -156,7 +156,7 @@ An alternative method is the ThemeContext.Consumer tag. This is a tag you includ
 
 getTheme returns a theme with the appropriate colors based on whether or not dark mode is enabled.
 
-```jsx
+```tsx
   getTheme = (darkMode: boolean) => {
     return {
       tooltip: {
