@@ -1,5 +1,5 @@
 # Introduction
-In order to easily style for light/dark theme, several color variables have been defined in style/theme.scss (link to come). 
+In order to easily style for light/dark theme, several color variables have been defined in style/theme.scss.
 
 The dark UI is loosely following the [Material Design principles](https://m2.material.io/design/color/dark-theme.html#properties).
 
@@ -15,6 +15,10 @@ At the time of writing, the variables defined include colors for:
 * hover background (semantic-ui)
 
 These variables have definitions for light theme, with each level alternating between white and the gray-blue color, and dark theme, with each level being about 5% brighter than the previous.
+
+`style/theme.scss`
+
+![image](https://github.com/icssc/peterportal-client/assets/8922227/74cf3e63-fe44-489c-bfd0-143b28710314)
 
 # Overlays
 ## Overlays/Elevation in Dark Mode
