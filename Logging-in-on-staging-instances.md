@@ -9,7 +9,10 @@ The workaround is to have the passed callback url be the prod callback URL and t
 
 `/api/src/controllers/user.ts`
 
-```jsx
+```ts
+/**
+ * Initiate authentication with Google
+ */
 router.get('/auth/google',
   function (req, res) {
     
@@ -22,6 +25,9 @@ router.get('/auth/google',
   }
 );
 
+/**
+ * Callback for Google authentication
+ */
 router.get('/auth/google/callback', function (req, res) {
   const returnTo = req.session.returnTo;
   let host: string = req.query.state as string;
