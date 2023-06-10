@@ -23,7 +23,9 @@ If the order of the components were to change such as if you were to sort review
 Additional information can be found in [React's documentation](https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key).
 
 # Hooks
-React defines hooks as "Hooks let you use different React features from your components." (https://react.dev/reference/react). Hooks are used by calling their functions in your component
+React defines hooks as "Hooks let you use different React features from your components." (https://react.dev/reference/react). Hooks are used by calling their functions in your component.
+
+[This video](https://www.youtube.com/watch?v=TNhaISOUy6Q) is a good overview of hooks.
 
 Our two most commonly used hooks are useState and useEffect.
 
