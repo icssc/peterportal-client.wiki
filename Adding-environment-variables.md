@@ -1,1 +1,1 @@
-Any additional environment variables must be reflected in `stacks/backend.ts` for them to be included when deploying to AWS.
+Any additional environment variables must be reflected in the build-and-deploy github workflow under `.github/workflows` and in the backend stack `stacks/backend.ts` for them to be included when deploying to AWS.
