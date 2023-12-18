@@ -1,1 +1,1 @@
-Any additional environment variables must be reflected in `stacks/backend.ts`
+Any additional environment variables must be reflected in `stacks/backend.ts` for them to be included when deploying to AWS.
