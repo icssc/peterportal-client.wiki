@@ -31,7 +31,8 @@
     * Both the prod and dev databases will need to be updated with generate/migrate, contact a project lead to retrieve the prod DB url and orchestrate migrating the prod database
 
 ### Organization/Conventions
-* Routes are organized into separate files under `src/controllers`
+* Routes are organized into separate files under `controllers`
+* Helpers are defined under `helpers`
 * Input schemas for tRPC routes are defined in the types package if they are needed to used by the frontend, otherwise they are defined inline within the procedure
 
 ## Types
