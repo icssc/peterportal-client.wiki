@@ -16,7 +16,7 @@
 * Static files such as images are stored under `asset`
   * These can be imported directly by a component and then set as the `src` attribute for an `img`
 * Our redux store/slices are defined under `store`
-* Refer to the [styling page](https://github.com/icssc/peterportal-client/wiki/Styling) for styling conventions
+* Refer to the [styling page](https://github.com/icssc/peterportal-client/wiki/Styling) for styling conventions and theme usage
 
 ## Backend
 
