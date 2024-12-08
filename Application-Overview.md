@@ -26,7 +26,7 @@
 * Resides under the `api`
 * We use Drizzle to define our database schema and execute queries/statements against our Postgres database
   * Drizzle is an ORM (Object-Relational Mapper), which maps data in our database to typed objects
-  * The database can be browsed by running pnpm db:studio
+  * The database can be browsed by running `pnpm db:studio`
   * If the schema ever needs to be updated, first update the code then to push it to the database, one can run: `pnpm db:generate` then `pnpm db:migrate`
     * Note: you may want to spin up your own local PostgreSQL server as to not affect any other contributors using the dev database
     * Both the prod and dev databases will need to be updated with generate/migrate, contact a project lead to retrieve the prod DB url and orchestrate migrating the prod database
