@@ -45,3 +45,8 @@
 * Resides under the `types` folder
 * We use [zod](https://zod.dev/) to define schemas
   * zod is a schema validator, our tRPC backend will use the zod schemas and validate the input so that we catch invalid inputs made by a user and respond with an error
+
+## Commands
+* `pnpm dev`
+* `pnpm lint`
+* `pnpm format`
