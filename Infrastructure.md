@@ -3,7 +3,7 @@ We use SST to deploy to AWS. SST is a framework that allows defining infrastruct
 We have 2 main aspects of the app that need to be deployed, the frontend and the backend.
 
 ## Frontend
-The frontend is served to users via Cloudfront. Cloudfront is a [CDN](https://aws.amazon.com/what-is/cdn/.) which is basically a network of servers around the world that will cache content, in this case our site, for quick delivery. Cloudfront doesn't store the site files directly, it just caches/delivers them. The site build files are stored in [S3](https://aws.amazon.com/s3/), a storage service from AWS. We use the `sst.aws.StaticSite` SST component which will automatically create and configure these services.
+The frontend is served to users via Cloudfront. Cloudfront is a [CDN](https://aws.amazon.com/what-is/cdn/.) which is basically a network of servers around the world that will cache content, in this case our site, for quick delivery to users. Cloudfront doesn't store the site files directly, it just caches/delivers them. The site build files are stored in [S3](https://aws.amazon.com/s3/), a storage service from AWS. We use the `sst.aws.StaticSite` SST component which will automatically create and configure these services.
 
 ## Backend
 The backend is run on AWS Lambda. Lambda is a serverless compute service. Our backend is built with Express (and tRPC which is another layer on top of it). When running locally, we just run the Express server. For deploying to lambda, we use a serverless Express wrapper that exports the entire Express app as a single handler function for lambda. We use the `sst.aws.Function` SST component which will automatically create and configure a lambda function.
